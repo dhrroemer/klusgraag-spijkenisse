@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KlusGraag Spijkenisse — Het lokale klusjesplatform</title>
+    
+    <!-- Fonts: Cabinet Grotesk & Satoshi via Fontshare -->
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandYellow: '#ffe17c',
+                        brandCharcoal: '#171e19',
+                        brandSage: '#b7c6c2',
+                        brandDarkGray: '#272727',
+                        brandStar: '#ffbc2e',
+                        brandLightGray: '#f4f4f5',
+                    },
+                    fontFamily: {
+                        heading: ['"Cabinet Grotesk"', 'sans-serif'],
+                        body: ['"Satoshi"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'hard-sm': '4px 4px 0px 0px #000000',
+                        'hard-md': '8px 8px 0px 0px #000000',
+                        'hard-lg': '12px 12px 0px 0px #000000',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Neo-Brutalist Styles -->
+    <style>
+        body {
+            font-family: 'Satoshi', sans-serif;
+            color: #000000;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cabinet Grotesk', sans-serif;
+        }
+
+        /* 32px x 32px radial dot pattern (opacity 10%) */
+        .bg-dot-pattern {
+            background-image: radial-gradient(rgba(0, 0, 0, 0.1) 2px, transparent 2px);
+            background-size: 32px 32px;
+        }
+
+        /* Text stroke effect for Hero keyword */
+        .text-stroke-black {
+            -webkit-text-stroke: 2px #000000;
+            color: transparent;
+        }
+
+        /* Neo-Brutalist Push Buttons */
+        .btn-neo-primary {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 12px;
+            box-shadow: 8px 8px 0px 0px #000000;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-neo-primary:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0px 0px #000000;
+        }
+        .btn-neo-primary:active {
+            transform: translate(8px, 8px);
+            box-shadow: 0px 0px 0px 0px #000000;
+        }
+
+        .btn-neo-secondary {
+            background-color: #ffffff;
+            color: #000000;
+            border: 2px solid #000000;
+            border-radius: 12px;
+            box-shadow: 4px 4px 0px 0px #000000;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-neo-secondary:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px #000000;
+        }
+
+        .btn-neo-nav {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 12px;
+            box-shadow: 4px 4px 0px 0px #000000;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-neo-nav:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px #000000;
+        }
+
+        /* Infinite Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Asymmetric Testimonial Card Rounding */
+        .testimonial-card {
+            border-top-right-radius: 1.5rem;
+            border-bottom-left-radius: 1.5rem;
+            border-top-left-radius: 2px;
+            border-bottom-right-radius: 2px;
+        }
+
+        /* Feature Icon Box Hover Transition */
+        .feature-card:hover .icon-box {
+            background-color: #ffe17c;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brandYellow selection:text-black">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 h-20 bg-brandYellow border-b-2 border-black">
+        <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <!-- Left: Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-black flex items-center justify-center border-2 border-black rounded-[8px] transition-transform group-hover:rotate-6">
+                    <!-- Hamer / Klus SVG Icon -->
+                    <svg class="w-6 h-6 text-brandYellow" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                </div>
+                <span class="font-heading font-extrabold text-2xl tracking-tighter text-black">KLUSGRAAG</span>
+            </a>
+
+            <!-- Center: Horizontal Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 font-bold text-base">
+                <a href="#features" class="hover:underline decoration-2 underline-offset-4">Prikbord</a>
+                <a href="#how-it-works" class="hover:underline decoration-2 underline-offset-4">Hoe het werkt</a>
+                <a href="#personas" class="hover:underline decoration-2 underline-offset-4">Voor wie</a>
+                <a href="#testimonials" class="hover:underline decoration-2 underline-offset-4">Ervaringen</a>
+            </nav>
+
+            <!-- Right: CTA Button -->
+            <div class="flex items-center gap-3">
+                <button onclick="openModal()" class="btn-neo-nav px-5 py-2.5 text-sm sm:text-base font-bold cursor-pointer">
+                    Plaats een klus
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="pt-32 pb-20 lg:pt-40 lg:pb-28 bg-brandYellow bg-dot-pattern border-b-2 border-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-6 space-y-8">
+                    <!-- Pill Badge -->
+                    <div class="inline-flex items-center gap-2 bg-white border-2 border-black rounded-full px-4 py-1.5 shadow-hard-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brandSage border border-black"></span>
+                        <span class="text-xs sm:text-sm font-bold tracking-wide uppercase">100% Lokaal in Spijkenisse</span>
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="font-heading font-extrabold text-6xl sm:text-7xl xl:text-8xl tracking-tighter leading-[0.95] text-black">
+                        Vind <span class="text-stroke-black">snelle</span> klushulp om de hoek.
+                    </h1>
+
+                    <!-- Subcopy -->
+                    <p class="text-lg sm:text-xl font-medium text-black/90 max-w-xl leading-relaxed">
+                        Dé plek in Spijkenisse waar bewoners en handige vakmensen direct berichten plaatsen en op elkaar reageren. Geen gedoe, gewoon geregeld.
+                    </p>
+
+                    <!-- CTA Group -->
+                    <div class="flex flex-wrap items-center gap-5 pt-2">
+                        <button onclick="openModal()" class="btn-neo-primary px-8 py-4 text-lg font-bold cursor-pointer">
+                            Bericht plaatsen &rarr;
+                        </button>
+                        <a href="#how-it-works" class="btn-neo-secondary px-7 py-4 text-lg font-bold inline-block">
+                            Bekijk klussen
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Browser Mockup (KlusGraag Prikbord) -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white border-2 border-black rounded-2xl shadow-hard-lg overflow-hidden">
+                        <!-- Browser Header Bar -->
+                        <div class="bg-black px-4 py-3 flex items-center justify-between border-b-2 border-black">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3.5 h-3.5 rounded-full bg-[#ff5f57]"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-[#febc2e]"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-[#28c840]"></span>
+                            </div>
+                            <div class="bg-brandDarkGray text-brandSage text-xs font-mono px-4 py-1 rounded border border-white/10">
+                                klusgraag-spijkenisse.nl/prikbord
+                            </div>
+                            <div class="w-12"></div>
+                        </div>
+
+                        <!-- Prikbord Content Area -->
+                        <div class="p-5 sm:p-6 bg-white space-y-5">
+                            <!-- Top Row Stats -->
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                <div class="bg-brandCharcoal text-white p-4 rounded-xl border-2 border-black">
+                                    <p class="text-xs text-brandSage font-bold uppercase tracking-wider">Open Klussen</p>
+                                    <p class="font-heading font-extrabold text-2xl sm:text-3xl mt-1">42</p>
+                                    <span class="inline-block mt-2 text-xs font-bold bg-brandYellow text-black px-2 py-0.5 rounded border border-black">Vandaag +7</span>
+                                </div>
+                                <div class="bg-brandSage p-4 rounded-xl border-2 border-black">
+                                    <p class="text-xs text-black/80 font-bold uppercase tracking-wider">Klussers</p>
+                                    <p class="font-heading font-extrabold text-2xl sm:text-3xl mt-1 text-black">185</p>
+                                    <span class="inline-block mt-2 text-xs font-bold bg-white text-black px-2 py-0.5 rounded border border-black">Actief</span>
+                                </div>
+                                <div class="col-span-2 sm:col-span-1 bg-brandYellow p-4 rounded-xl border-2 border-black">
+                                    <p class="text-xs text-black/80 font-bold uppercase tracking-wider">Reactietijd</p>
+                                    <p class="font-heading font-extrabold text-2xl sm:text-3xl mt-1 text-black">&lt; 15m</p>
+                                    <div class="w-full h-2.5 bg-white border border-black rounded-full mt-2.5 overflow-hidden">
+                                        <div class="h-full bg-black w-[92%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Live Berichten Feed Panel -->
+                            <div class="border-2 border-black rounded-xl p-4 bg-brandLightGray space-y-3">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-heading font-bold text-lg">Recente berichten uit de buurt</span>
+                                    <span class="text-xs font-bold bg-white border-2 border-black px-2.5 py-1 rounded">Live feed</span>
+                                </div>
+                                <!-- Bericht 1 -->
+                                <div class="bg-white border-2 border-black rounded-xl p-3 flex items-center justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="text-[10px] font-bold uppercase bg-brandYellow px-2 py-0.5 rounded border border-black">Gezocht</span>
+                                            <span class="text-xs font-bold text-black/60">De Akkers</span>
+                                        </div>
+                                        <p class="font-bold text-sm text-black">Laminaat leggen in slaapkamer (18m²)</p>
+                                    </div>
+                                    <span class="shrink-0 text-xs font-bold bg-brandSage border-2 border-black px-2.5 py-1 rounded">3 reacties</span>
+                                </div>
+                                <!-- Bericht 2 -->
+                                <div class="bg-white border-2 border-black rounded-xl p-3 flex items-center justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="text-[10px] font-bold uppercase bg-brandSage px-2 py-0.5 rounded border border-black">Aangeboden</span>
+                                            <span class="text-xs font-bold text-black/60">Vogelenzang</span>
+                                        </div>
+                                        <p class="font-bold text-sm text-black">Beschikbaar voor schilderwerk &amp; kitwerk</p>
+                                    </div>
+                                    <span class="shrink-0 text-xs font-bold bg-brandYellow border-2 border-black px-2.5 py-1 rounded">Direct vrij</span>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Activity Row -->
+                            <div class="flex items-center justify-between bg-brandSage/40 border-2 border-black rounded-xl p-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-brandCharcoal rounded-lg flex items-center justify-center text-brandYellow font-bold text-xs">DM</div>
+                                    <div>
+                                        <p class="text-sm font-bold leading-tight">Dennis reageerde op "Lekkende kraan"</p>
+                                        <p class="text-xs font-medium text-black/70">2 minuten geleden • Maaswijk</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold uppercase px-2.5 py-1 bg-white border-2 border-black rounded">Nieuw</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SOCIAL PROOF MARQUEE ==================== -->
+    <div class="w-full bg-brandCharcoal border-b-2 border-black py-6 overflow-hidden select-none">
+        <div class="animate-marquee flex items-center gap-16 text-brandSage/50 font-heading font-extrabold text-3xl sm:text-4xl tracking-tight">
+            <span>DE AKKERS</span>
+            <span>&bull;</span>
+            <span>MAASWIJK</span>
+            <span>&bull;</span>
+            <span>VOGELENZANG</span>
+            <span>&bull;</span>
+            <span>WATERLAND</span>
+            <span>&bull;</span>
+            <span>GROENEWOUD</span>
+            <span>&bull;</span>
+            <span>STERENKWARTIER</span>
+            <span>&bull;</span>
+            <span>CENTRUM</span>
+            <span>&bull;</span>
+            <!-- Duplicate set for seamless looping -->
+            <span>DE AKKERS</span>
+            <span>&bull;</span>
+            <span>MAASWIJK</span>
+            <span>&bull;</span>
+            <span>VOGELENZANG</span>
+            <span>&bull;</span>
+            <span>WATERLAND</span>
+            <span>&bull;</span>
+            <span>GROENEWOUD</span>
+            <span>&bull;</span>
+            <span>STERENKWARTIER</span>
+            <span>&bull;</span>
+            <span>CENTRUM</span>
+            <span>&bull;</span>
+        </div>
+    </div>
+
+    <!-- ==================== PROBLEM VS SOLUTION ==================== -->
+    <section class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-heading font-extrabold text-4xl sm:text-5xl tracking-tighter text-black">
+                    Geen eindeloos zoeken in appgroepen.
+                </h2>
+                <p class="mt-4 text-lg font-medium text-black/75">
+                    Klusjes regelen via Facebook of WhatsApp is vaak onoverzichtelijk. Dit is wat er verandert met KlusGraag.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Card A: The Problem -->
+                <div class="bg-brandLightGray border-2 border-dashed border-gray-400 rounded-3xl p-8 sm:p-10 opacity-70">
+                    <div class="inline-block bg-gray-200 text-gray-700 font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-6 border border-gray-400">
+                        De oude manier
+                    </div>
+                    <h3 class="font-heading font-extrabold text-3xl text-black mb-6">Onduidelijk &amp; Traag</h3>
+                    <ul class="space-y-4 font-bold text-lg text-gray-800">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 w-6 h-6 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center shrink-0 border border-gray-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                            </span>
+                            <span>Berichten die direct ondersneeuwen op social media</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 w-6 h-6 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center shrink-0 border border-gray-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                            </span>
+                            <span>Hoge voorrijkosten van bedrijven buiten Spijkenisse</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 w-6 h-6 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center shrink-0 border border-gray-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                            </span>
+                            <span>Weken wachten op een simpele reactie of prijs</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 w-6 h-6 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center shrink-0 border border-gray-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                            </span>
+                            <span>Geen idee wie je in huis haalt</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card B: The Solution -->
+                <div class="bg-brandYellow border-2 border-black rounded-3xl p-8 sm:p-10 shadow-hard-md">
+                    <div class="inline-block bg-black text-brandYellow font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-6 border-2 border-black">
+                        Met KlusGraag Spijkenisse
+                    </div>
+                    <h3 class="font-heading font-extrabold text-3xl text-black mb-6">Direct &amp; Vertrouwd</h3>
+                    <ul class="space-y-4 font-bold text-lg text-black">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 w-6 h-6 rounded-full bg-black text-brandYellow flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <span>Eén overzichtelijk prikbord voor heel Spijkenisse</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 w-6 h-6 rounded-full bg-black text-brandYellow flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <span>Alleen klussers en klanten uit jouw eigen wijk</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 w-6 h-6 rounded-full bg-black text-brandYellow flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <span>Direct reageren en afspraken maken via het bericht</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-0.5 w-6 h-6 rounded-full bg-black text-brandYellow flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <span>Eerlijke beoordelingen van buurtgenoten</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURE GRID ==================== -->
+    <section id="features" class="py-20 lg:py-28 bg-brandYellow bg-dot-pattern border-y-2 border-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-16">
+                <h2 class="font-heading font-extrabold text-4xl sm:text-5xl tracking-tighter text-black">
+                    Alles om snel een klus te klaren.
+                </h2>
+                <p class="mt-4 text-lg font-medium text-black/85">
+                    Of je nu een lamp wilt ophangen, de tuin wilt doen of zelf je diensten wilt aanbieden.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card bg-white border-2 border-black rounded-2xl p-7 shadow-hard-sm transition-transform hover:-translate-y-1">
+                    <div class="icon-box w-16 h-16 bg-brandSage border-2 border-black rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl text-black mb-3">Snel berichten plaatsen</h3>
+                    <p class="font-medium text-black/80 leading-relaxed">Zet binnen één minuut je klusvraag of beschikbaarheid online voor heel Spijkenisse.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card bg-white border-2 border-black rounded-2xl p-7 shadow-hard-sm transition-transform hover:-translate-y-1">
+                    <div class="icon-box w-16 h-16 bg-brandSage border-2 border-black rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl text-black mb-3">Direct reageren</h3>
+                    <p class="font-medium text-black/80 leading-relaxed">Klussers en klanten reageren rechtstreeks onder berichten om direct een prijs of tijd af te spreken.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card bg-white border-2 border-black rounded-2xl p-7 shadow-hard-sm transition-transform hover:-translate-y-1">
+                    <div class="icon-box w-16 h-16 bg-brandSage border-2 border-black rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl text-black mb-3">Filter op wijk</h3>
+                    <p class="font-medium text-black/80 leading-relaxed">Kies specifiek voor De Akkers, Maaswijk, Vogelenzang, Waterland of het Centrum.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card bg-white border-2 border-black rounded-2xl p-7 shadow-hard-sm transition-transform hover:-translate-y-1">
+                    <div class="icon-box w-16 h-16 bg-brandSage border-2 border-black rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2H8V6a4 4 0 0 1 4-4zm6 8H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2z"/></svg>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl text-black mb-3">Betrouwbare profielen</h3>
+                    <p class="font-medium text-black/80 leading-relaxed">Zie direct eerdere klussen en reviews van andere inwoners uit Spijkenisse.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card bg-white border-2 border-black rounded-2xl p-7 shadow-hard-sm transition-transform hover:-translate-y-1">
+                    <div class="icon-box w-16 h-16 bg-brandSage border-2 border-black rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl text-black mb-3">Geen commissie</h3>
+                    <p class="font-medium text-black/80 leading-relaxed">Maak onderling een eerlijke prijsafspraak zonder verborgen platformkosten.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card bg-white border-2 border-black rounded-2xl p-7 shadow-hard-sm transition-transform hover:-translate-y-1">
+                    <div class="icon-box w-16 h-16 bg-brandSage border-2 border-black rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl text-black mb-3">Voor alle klussen</h3>
+                    <p class="font-medium text-black/80 leading-relaxed">Van elektra en loodgieterswerk tot meubels in elkaar zetten of de heg snoeien.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section id="how-it-works" class="py-20 lg:py-28 bg-brandCharcoal text-white border-b-2 border-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <h2 class="font-heading font-extrabold text-4xl sm:text-5xl tracking-tighter text-white">
+                    Van bericht naar geklaard in 3 stappen.
+                </h2>
+                <p class="mt-4 text-lg font-medium text-brandSage">
+                    Geen ingewikkelde offertes. Gewoon direct contact met mensen uit de buurt.
+                </p>
+            </div>
+
+            <div class="relative grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Horizontal Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-1 bg-brandDarkGray z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 flex flex-col items-center text-center">
+                    <div class="w-24 h-24 rounded-full bg-brandCharcoal border-4 border-brandSage flex items-center justify-center mb-6">
+                        <span class="font-heading font-extrabold text-3xl text-brandSage">01</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl mb-3">Plaats een bericht</h3>
+                    <p class="text-brandSage/80 font-medium max-w-xs">Omschrijf je klus (of bied je diensten aan) en kies je wijk in Spijkenisse.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 flex flex-col items-center text-center">
+                    <div class="w-24 h-24 rounded-full bg-brandCharcoal border-4 border-brandYellow flex items-center justify-center mb-6">
+                        <span class="font-heading font-extrabold text-3xl text-brandYellow">02</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl mb-3">Ontvang reacties</h3>
+                    <p class="text-brandSage/80 font-medium max-w-xs">Klussers of klanten reageren direct op je bericht met hun beschikbaarheid.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 flex flex-col items-center text-center">
+                    <div class="w-24 h-24 rounded-full bg-brandCharcoal border-4 border-white flex items-center justify-center mb-6">
+                        <span class="font-heading font-extrabold text-3xl text-white">03</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl mb-3">Klus geklaard</h3>
+                    <p class="text-brandSage/80 font-medium max-w-xs">Spreek samen een eerlijk bedrag af en laat na afloop een korte review achter.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== USE CASE PERSONAS ==================== -->
+    <section id="personas" class="py-20 lg:py-28 bg-white border-b-2 border-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-heading font-extrabold text-4xl sm:text-5xl tracking-tighter text-black">
+                    Voor iedereen in Spijkenisse.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Card 1: Sage -->
+                <div class="bg-brandSage border-2 border-black rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-white text-black border-2 border-black rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-6">
+                            Bewoners &amp; Klanten
+                        </span>
+                        <h3 class="font-heading font-extrabold text-3xl text-black mb-4">Die ene klus eindelijk wegwerken.</h3>
+                        <p class="font-medium text-black/85 leading-relaxed">
+                            Kast in elkaar zetten, schilderij ophangen of tuin opknappen? Vind vandaag nog hulp bij jou in de straat.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t-2 border-black/20 font-bold text-black">
+                        &rarr; Snel &amp; zonder voorrijkosten
+                    </div>
+                </div>
+
+                <!-- Card 2: Yellow with 8px hard shadow -->
+                <div class="bg-brandYellow border-2 border-black rounded-3xl p-8 shadow-hard-md flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-white text-black border-2 border-black rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-6">
+                            Handige Klussers
+                        </span>
+                        <h3 class="font-heading font-extrabold text-3xl text-black mb-4">Vul je agenda dichtbij huis.</h3>
+                        <p class="font-medium text-black/85 leading-relaxed">
+                            Geen uren meer in de file. Reageer op klussen in je eigen wijk en spreek direct af met de klant.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t-2 border-black/20 font-bold text-black">
+                        &rarr; 0% platformcommissie
+                    </div>
+                </div>
+
+                <!-- Card 3: Dark Gray with white text -->
+                <div class="bg-brandDarkGray text-white border-2 border-black rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-white text-black border-2 border-black rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider mb-6">
+                            Lokale ZZP'ers
+                        </span>
+                        <h3 class="font-heading font-extrabold text-3xl text-white mb-4">Meer naamsbekendheid in de stad.</h3>
+                        <p class="font-medium text-brandSage leading-relaxed">
+                            Plaats updates over je beschikbaarheid, verzamel goede reviews en bouw een vaste klantenkring op in Spijkenisse.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t-2 border-white/20 font-bold text-brandYellow">
+                        &rarr; Direct lokaal netwerk
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section id="testimonials" class="py-20 lg:py-28 bg-brandSage border-b-2 border-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-heading font-extrabold text-4xl sm:text-5xl tracking-tighter text-black">
+                    Wat buurtgenoten zeggen.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-white border-2 border-black p-8 shadow-hard-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1 text-brandStar mb-5">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="font-bold text-lg text-black leading-snug">
+                            "Ik plaatste 's ochtends een bericht voor een lekkende kraan en 's middags was het al opgelost door iemand uit Maaswijk!"
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t-2 border-black/10">
+                        <p class="font-heading font-extrabold text-black">Linda de Vries</p>
+                        <p class="text-sm font-medium text-black/70">Bewoner, Maaswijk</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-white border-2 border-black p-8 shadow-hard-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1 text-brandStar mb-5">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="font-bold text-lg text-black leading-snug">
+                            "Als schilder in Spijkenisse haal ik hier elke week twee tot drie mooie opdrachten vandaan zonder commissie te betalen."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t-2 border-black/10">
+                        <p class="font-heading font-extrabold text-black">Mark Bakker</p>
+                        <p class="text-sm font-medium text-black/70">Klusser &amp; Schilder, De Akkers</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-white border-2 border-black p-8 shadow-hard-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1 text-brandStar mb-5">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <p class="font-bold text-lg text-black leading-snug">
+                            "Super overzichtelijk! Geen eindeloos scrollen, gewoon direct zien wie er tijd heeft in Vogelenzang."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t-2 border-black/10">
+                        <p class="font-heading font-extrabold text-black">Sophie Jansen</p>
+                        <p class="text-sm font-medium text-black/70">Bewoner, Vogelenzang</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FINAL CTA ==================== -->
+    <section class="py-24 lg:py-32 bg-brandYellow bg-dot-pattern border-b-2 border-black text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-heading font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tighter text-black leading-[1]">
+                Klaar om je klus te <span class="text-stroke-black">regelen</span>?
+            </h2>
+            <p class="mt-6 text-xl font-medium text-black/85 max-w-2xl mx-auto">
+                Plaats vandaag nog gratis je eerste bericht op KlusGraag Spijkenisse en ontvang direct reacties uit de buurt.
+            </p>
+            <div class="mt-10 flex flex-wrap justify-center gap-5">
+                <button onclick="openModal()" class="btn-neo-primary px-10 py-5 text-xl font-bold cursor-pointer">
+                    Gratis bericht plaatsen &rarr;
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-brandCharcoal text-white pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b-2 border-brandDarkGray">
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brandYellow flex items-center justify-center border-2 border-black rounded-[8px]">
+                            <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                        </div>
+                        <span class="font-heading font-extrabold text-2xl tracking-tighter text-white">KLUSGRAAG</span>
+                    </div>
+                    <p class="text-brandSage/80 text-sm font-medium leading-relaxed max-w-xs">
+                        Het lokale klusjesplatform voor Spijkenisse waar bewoners en klussers direct contact leggen.
+                    </p>
+                </div>
+
+                <!-- Col 2: Platform -->
+                <div>
+                    <h4 class="font-heading font-extrabold text-lg text-white mb-4">Platform</h4>
+                    <ul class="space-y-3 text-sm font-medium text-brandSage/80">
+                        <li><a href="#features" class="hover:text-brandYellow transition-colors">Prikbord</a></li>
+                        <li><a href="#how-it-works" class="hover:text-brandYellow transition-colors">Hoe het werkt</a></li>
+                        <li><a href="#personas" class="hover:text-brandYellow transition-colors">Voor wie</a></li>
+                        <li><a href="#testimonials" class="hover:text-brandYellow transition-colors">Ervaringen</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Wijken -->
+                <div>
+                    <h4 class="font-heading font-extrabold text-lg text-white mb-4">Wijken</h4>
+                    <ul class="space-y-3 text-sm font-medium text-brandSage/80">
+                        <li><a href="#" class="hover:text-brandYellow transition-colors">De Akkers</a></li>
+                        <li><a href="#" class="hover:text-brandYellow transition-colors">Maaswijk</a></li>
+                        <li><a href="#" class="hover:text-brandYellow transition-colors">Vogelenzang</a></li>
+                        <li><a href="#" class="hover:text-brandYellow transition-colors">Waterland &amp; Centrum</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Socials -->
+                <div>
+                    <h4 class="font-heading font-extrabold text-lg text-white mb-4">Volg ons</h4>
+                    <div class="flex items-center gap-3">
+                        <a href="#" aria-label="X / Twitter" class="w-10 h-10 bg-brandDarkGray border-2 border-gray-400 rounded-[8px] flex items-center justify-center text-white hover:bg-brandYellow hover:text-black hover:border-black transition-colors">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" aria-label="GitHub" class="w-10 h-10 bg-brandDarkGray border-2 border-gray-400 rounded-[8px] flex items-center justify-center text-white hover:bg-brandYellow hover:text-black hover:border-black transition-colors">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn" class="w-10 h-10 bg-brandDarkGray border-2 border-gray-400 rounded-[8px] flex items-center justify-center text-white hover:bg-brandYellow hover:text-black hover:border-black transition-colors">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm font-medium text-brandSage/60">
+                <p>&copy; 2026 KlusGraag Spijkenisse. Alle rechten voorbehouden.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white">Privacybeleid</a>
+                    <a href="#" class="hover:text-white">Voorwaarden</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CUSTOM KLUS PLAATSEN MODAL ==================== -->
+    <div id="trialModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/70 p-4">
+        <div class="bg-brandYellow border-2 border-black rounded-2xl shadow-hard-lg max-w-md w-full p-8 relative">
+            <button onclick="closeModal()" aria-label="Sluit venster" class="absolute top-4 right-4 w-9 h-9 bg-white border-2 border-black rounded-[8px] flex items-center justify-center font-bold hover:bg-black hover:text-white transition-colors cursor-pointer">
+                &times;
+            </button>
+            <h3 class="font-heading font-extrabold text-3xl text-black mb-2">Plaats een bericht</h3>
+            <p class="font-medium text-black/80 mb-6">Zoek je een klusser of bied je hulp aan in Spijkenisse?</p>
+            <form onsubmit="handleTrialSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold mb-1">Type bericht</label>
+                    <select class="w-full px-4 py-3 bg-white border-2 border-black rounded-[10px] font-bold focus:outline-none">
+                        <option>Ik zoek een klusser</option>
+                        <option>Ik bied mij aan als klusser</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1">Wijk in Spijkenisse</label>
+                    <input type="text" required placeholder="Bijv. De Akkers, Maaswijk..." class="w-full px-4 py-3 bg-white border-2 border-black rounded-[10px] font-medium focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1">Jouw bericht</label>
+                    <textarea rows="3" required placeholder="Omschrijf kort de klus..." class="w-full px-4 py-3 bg-white border-2 border-black rounded-[10px] font-medium focus:outline-none"></textarea>
+                </div>
+                <button type="submit" class="btn-neo-primary w-full py-3.5 text-base font-bold cursor-pointer">
+                    Bericht plaatsen &rarr;
+                </button>
+            </form>
+            <div id="modalSuccess" class="hidden mt-4 p-3 bg-white border-2 border-black rounded-[10px] font-bold text-sm text-center">
+                Top! Je bericht staat klaar om op het prikbord te verschijnen.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            const modal = document.getElementById('trialModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('trialModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('modalSuccess').classList.add('hidden');
+        }
+
+        function handleTrialSubmit(e) {
+            e.preventDefault();
+            document.getElementById('modalSuccess').classList.remove('hidden');
+            setTimeout(() => {
+                closeModal();
+            }, 2200);
+        }
+
+        // Close modal on outside click
+        document.getElementById('trialModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
